@@ -91,36 +91,36 @@ export function ParticleBackground() {
         this.baseY = centerY + Math.sin(this.angle) * this.radius * 0.8;
 
         if (mouse.x != null && mouse.y != null) {
-          let dx = mouse.x - this.x;
-          let dy = mouse.y - this.y;
-          let distance = Math.sqrt(dx * dx + dy * dy);
-          let forceDirectionX = dx / distance;
-          let forceDirectionY = dy / distance;
-          let maxDistance = mouse.radius;
-          let force = (maxDistance - distance) / maxDistance;
-          let directionX = forceDirectionX * force * this.density;
-          let directionY = forceDirectionY * force * this.density;
+          const dx = mouse.x - this.x;
+          const dy = mouse.y - this.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          const forceDirectionX = dx / distance;
+          const forceDirectionY = dy / distance;
+          const maxDistance = mouse.radius;
+          const force = (maxDistance - distance) / maxDistance;
+          const directionX = forceDirectionX * force * this.density;
+          const directionY = forceDirectionY * force * this.density;
 
           if (distance < maxDistance) {
             this.x -= directionX;
             this.y -= directionY;
           } else {
             if (this.x !== this.baseX) {
-              let dx = this.x - this.baseX;
+              const dx = this.x - this.baseX;
               this.x -= dx / 10;
             }
             if (this.y !== this.baseY) {
-              let dy = this.y - this.baseY;
+              const dy = this.y - this.baseY;
               this.y -= dy / 10;
             }
           }
         } else {
           if (this.x !== this.baseX) {
-            let dx = this.x - this.baseX;
+            const dx = this.x - this.baseX;
             this.x -= dx / 10;
           }
           if (this.y !== this.baseY) {
-            let dy = this.y - this.baseY;
+            const dy = this.y - this.baseY;
             this.y -= dy / 10;
           }
         }
@@ -137,7 +137,7 @@ export function ParticleBackground() {
         : ["#4f46e5", "#0284c7", "#7c3aed", "#059669"];
 
       for (let i = 0; i < numberOfParticles; i++) {
-        let color = colors[Math.floor(Math.random() * colors.length)];
+        const color = colors[Math.floor(Math.random() * colors.length)];
         particlesArray.push(new Particle(canvas.width, canvas.height, color));
       }
     };
